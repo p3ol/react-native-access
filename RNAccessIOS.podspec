@@ -10,8 +10,8 @@ folly_compiler_flags = '-DFOLLY_NO_CONFIG -DFOLLY_MOBILE=1 -DFOLLY_USE_LIBCPP=1 
 # release (p3ol/access-package-ios) and vendored, so CocoaPods links and embeds
 # it in the app whatever the linkage (static or dynamic frameworks).
 # Keep url version and checksum in sync with access-package-ios Package.swift.
-access_ios_version = "2.12.4"
-access_ios_checksum = "60bf36d44e45de65b79859a2c5bade37c8b99a1c41dda502e39b460b4105d496"
+access_ios_version = "2.12.5"
+access_ios_checksum = "b4bc66e8decfae7df2c17138e93966a838edd70d0be529dfba56b767355d69f3"
 access_ios_dir = File.join(__dir__, "ios", "Frameworks")
 
 download_access_ios = lambda do |version, checksum, frameworks_dir|
