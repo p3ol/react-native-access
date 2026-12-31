@@ -14,6 +14,33 @@
 
 using namespace facebook::react;
 
+// AccessIOS normally resolves these strings against the host app's languages.
+// A React Native app can instead choose a locale per paywall, entirely in JS.
+static NSDictionary *localizedPaywallTexts(id locale, NSDictionary *overrides)
+{
+    if (![locale isKindOfClass:[NSString class]]) {
+        return overrides;
+    }
+
+    NSString *language = [NSLocale componentsFromLocaleIdentifier:locale][NSLocaleLanguageCode];
+    NSBundle *bundle = [NSBundle bundleForClass:[Access class]];
+    if (!language.length || bundle == [NSBundle mainBundle] || ![bundle.localizations containsObject:language]) {
+        return overrides;
+    }
+
+    // Resolve the requested catalog explicitly, not the main bundle's preferred localization.
+    NSURL *directory = [bundle URLForResource:language withExtension:@"lproj"];
+    NSURL *url = [directory URLByAppendingPathComponent:@"Localizable.strings"];
+    NSDictionary *defaults = url ? [NSDictionary dictionaryWithContentsOfURL:url error:NULL] : nil;
+    if (!defaults.count) {
+        return overrides;
+    }
+
+    NSMutableDictionary *localized = [defaults mutableCopy];
+    [localized addEntriesFromDictionary:overrides];
+    return localized;
+}
+
 @interface PaywallView () <RCTPaywallViewViewProtocol, PaywallViewControllerDelegate>
 @end
 
@@ -139,7 +166,7 @@ using namespace facebook::react;
     access = [[Access alloc] initWithKey:appId];
     [access config:config :false];
     [access styles:styles :false];
-    [access texts:texts :false];
+    [access texts:localizedPaywallTexts(config[@"locale"] ?: @"fr", texts ?: @{}) :false];
     [access variables:variables];
 
     [self initEvents];

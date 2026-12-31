@@ -132,6 +132,17 @@ export default () => {
 - `variables` {`Object`} (optional) Paywall variables (see the [variables](https://poool.dev/docs/javascript/access/variables) documentation).
 - `on*` {`Function`} (optional) Event listeners (see the [events](https://poool.dev/docs/javascript/access/events) documentation).
 
+### Widget language on iOS
+
+Set `config={{ locale: 'en' }}` or `config={{ locale: 'fr' }}` on `AccessContext` or
+`Paywall` to choose the SDK's built-in widget texts. The default is `fr`. A regional
+locale such as `fr-CH` uses its language's catalog. A missing catalog leaves the
+SDK's normal fallback in place.
+
+This does not change the app's language or require `CFBundleLocalizations`. Your
+`texts` still override the built-in strings, and [Dashboard texts](https://www.poool.dev/en/docs/access/ios/texts)
+keep their normal priority.
+
 ### useAccess()
 
 Can be used to retrieve some properties from the current access context.
